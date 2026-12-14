@@ -28,8 +28,8 @@ export default function PaperContext(){
    <small>Paper: model and Equation (1), pp. 332-335; case study and results, pp. 336-339. <a href="https://doi.org/10.1287/trsc.1120.0425" target="_blank" rel="noreferrer">Read the original article</a>.</small>
   </section>
   <section className="site-roadmap" data-tour="site-roadmap" aria-label="What the two parts of this website demonstrate">
-   <div><BookOpen size={23}/><h3>The paper</h3><p>Understand the original research, see its reported result, and rerun two small calculations. The route-cost example uses invented journey inputs so we can see each part clearly.</p></div>
-   <div><FlaskConical size={23}/><h3>Playground</h3><p>Try the same access-versus-delay idea in our own theoretical Blacksburg-Christiansburg network. Move stations and compare plans using simulated people and trips.</p></div>
+   <div><BookOpen size={23}/><h3>The paper</h3><p>Understand the original research, check published numbers, and run our small reconstruction of the station-choice method. All 32 plans are computed from visible example inputs, including a demand response to journey cost.</p></div>
+   <div><FlaskConical size={23}/><h3>Playground</h3><p>Try the same access-versus-delay idea in our own theoretical Blacksburg-Christiansburg network. Move stations and compare plans using the same 1,000 simulated daily trips. This playground keeps demand fixed, while the paper reconstruction above lets demand respond to journey cost.</p></div>
    <p className="scope-reminder"><b>Keep this distinction in mind:</b> the published COR8 result is context. Our calculations and local simulator do not independently recreate the paper’s full station optimization.</p>
   </section>
  </>;

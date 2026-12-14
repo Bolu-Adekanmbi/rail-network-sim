@@ -4,6 +4,8 @@ import {INITIAL} from '../src/model';
 
 async function practice(page:Page,task:string){
  switch(task){
+  case 'paper-checks':await page.getByRole('button',{name:'Rebuild the published checks',exact:true}).click();break;
+  case 'paper-search':await page.getByRole('button',{name:'Run all 32 plans',exact:true}).click();break;
   case 'open-paper':await page.getByRole('button',{name:'The paper',exact:true}).click();break;
   case 'paper-edit':await page.getByRole('slider',{name:/Intermediate stops/}).focus();await page.keyboard.press('ArrowRight');break;
   case 'paper-component':await page.getByRole('button',{name:/Extra stops/}).click();break;

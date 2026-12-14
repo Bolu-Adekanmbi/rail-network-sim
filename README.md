@@ -26,17 +26,19 @@ Browser tests start the dev server automatically. On Windows they use installed 
 
 ## What to try
 
-1. On first open, click through the seven walkthrough steps. Replay with **Walkthrough** in the header.
+1. On first open, follow the four-part guide with 34 small steps. It builds the rail problem first, explains the paper, then asks you to try the actual controls. Use the contents menu to jump between parts, or replay with **Walkthrough** in the header.
 2. On **The paper**, change the number of intermediate stops, then click **Run calculation**. Click a cost component to see its explanation.
 3. Recalculate the reported ridership comparison. The published inputs give an increase that rounds to 6.8%.
-4. In **Playground**, drag a station or add one by clicking the map. Click a station to edit its coordinates or remove it.
+4. In **Playground**, drag a station or add one by clicking the map. Placement mode also offers **Place at map center** for keyboard use. Click a station to edit its coordinates or remove it.
 5. Try a point on a mapped campus building. The warning offers another suggested location but still permits the experiment.
 6. Click **Run comparison**. Scores update for the same 1,000 synthetic daily trips. Edit settings to try a longer stop delay.
 7. Compare against the best same-size plan among seven candidate sites. With three stops, all 35 combinations are tested.
-8. Play, pause, or scrub the simulated day. The map and graph use the same train positions. Click a journey to highlight its rail path.
+8. Play, pause, scrub, or step forward five simulated minutes. The map and graph use the same train positions. Click a journey to highlight its rail path.
 9. Switch the graph between geographic and network layouts. Export a JSON summary if you want to keep a result.
 
 Stations are saved in the browser. Settings and results are recalculated on reload. **Reset** restores the starting plan. Export currently downloads a result summary; importing files is not included.
+
+The guide uses a separate practice plan. Finishing, closing, and replaying it preserve the saved stations and restore the pre-guide settings and comparison. Practice steps wait for the requested action, explain what changed, and offer a skip option. The coach can be minimized; after a playback action it makes room and brings the graph into view. Long explanations can scroll independently, with a visible reading cue. **Sources** is also a dedicated page in the header.
 
 ## What has actually been reproduced
 
@@ -55,11 +57,14 @@ The full COR8 optimization has **not** been independently reproduced. Recovering
 | --- | --- |
 | `src/App.tsx` | Paper experiment, local controls, scores, sources, saved scenario |
 | `src/Walkthrough.tsx` | Guided opening, animations, focus steps |
+| `src/tour.ts` | Four-part learning sequence, explanation text, and practice tasks |
+| `src/PaperContext.tsx` | Research question, plain-language method, and paper/playground distinction |
 | `src/MapPanel.tsx` | Leaflet street map, station dragging, cached footprint advice |
 | `src/GraphPanel.tsx` | SVG graph, layout transitions, synchronized train movement |
 | `src/model.ts` | Route costs, synthetic demand, candidate enumeration, geometry |
 | `src/model.test.ts` | Seven mathematical and geometry checks |
-| `e2e/app.spec.ts` | Seven desktop/mobile browser interaction checks |
+| `e2e/app.spec.ts` | Six simulator and paper interaction checks |
+| `e2e/walkthrough.spec.ts` | Complete desktop/mobile guide runs, real actions, and saved-plan restoration |
 | `public/data/region.json` | Bounded OSM road/building extract |
 | `planning.md` | Our original idea, decisions, and remaining project work |
 

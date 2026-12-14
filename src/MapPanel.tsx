@@ -51,7 +51,7 @@ export default function MapPanel(props:Props){
   <div className="map-badge"><i/> Real streets · theoretical rail</div>
   <div className="map-actions"><button title="Fit all stations" aria-label="Fit all stations" onClick={()=>{if(props.stations.length)map.current?.fitBounds(L.latLngBounds(props.stations.map(p=>[p.lat,p.lng])),{padding:[70,70],maxZoom:14});else map.current?.setView([37.198,-80.419],12);}}><LocateFixed size={17}/></button><button className={props.adding?'active':''} onClick={props.onAdding} title="Add a station by clicking the map" aria-label="Add a station"><Plus size={18}/></button></div>
   <div className="map-legend"><span><i className="line-key"/> Proposed line</span><span><i className="population-key"/> Simulated residents</span></div>
-  {props.adding&&<div className="map-instruction">Click anywhere to place a station. <button onClick={props.onAdding}>Cancel</button></div>}
+  {props.adding&&<div className="map-instruction">Click anywhere to place a station, or <button onClick={()=>{const p=map.current?.getCenter();if(p)props.onAdd({lat:p.lat,lng:p.lng});}}>Place at map center</button><button onClick={props.onAdding}>Cancel</button></div>}
   {tilesFailed&&<div className="tile-note">Some street tiles did not load. Cached campus roads are still shown.</div>}
  </section>;
 }

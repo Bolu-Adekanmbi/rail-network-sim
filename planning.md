@@ -126,7 +126,7 @@ No accounts, database, or paid external services are assumed for the first build
 
 ## Questions from the original plan, now decided
 
-- Guided explanation first, with a seven-step modal walkthrough and highlighted map, graph, and results.
+- Guided explanation first, with four parts and 34 smaller steps. Build up the problem slowly, explain the paper, then practice with the actual controls and read what changed.
 - Real OSM streets on the left and the theoretical rail graph on the right. The background streets are context, not a street-routing engine.
 - Free placement, including unreasonable positions. Mapped building overlaps get an advisory warning and an optional suggested site.
 - Both comparisons and the animated day are in the first version. Run the comparison before playing a changed plan.
@@ -162,3 +162,18 @@ The paper panel recalculates the published 6.8% ridership comparison and demonst
 - Recover enough original inputs to independently compare the actual COR8 optimization.
 
 Hosting instructions and a manual Pages workflow are included. No public deployment has been run.
+
+## Walkthrough revision
+
+The first guide was too short and assumed someone already knew what the site was showing. We expanded it into a gradual introduction and hands-on practice:
+
+- Part 1: getting to a station, delay for through-passengers, a made-up numerical example, and why graph/station choices matter.
+- Part 2: the Lisbon-Porto question, the paper’s method and reported result, editing the one-journey cost example, running it, and checking the published percentage.
+- Part 3: switching into our local playground, reading the map and graph, selecting/moving/adding/removing stations, changing settings, submitting a comparison, reading scores, testing candidate plans, and inspecting a journey.
+- Part 4: playing, pausing, stepping the clock, exporting, resetting, finding sources, and moving into free exploration.
+
+We use a separate practice plan so the guide does not replace a saved layout. There is a contents menu, Back, skip-practice controls, close/replay, and a minimize option. Playback makes room for the graph so someone can actually watch the train markers.
+
+The paper page now starts with the research question and explains what a corridor, travel cost, and the station-choice problem mean before asking someone to interpret a formula. Sources has its own tab too.
+
+For the rubric screenshot, the introduction, explanation of the problem/method, and sources are all explicit on the website. We are using the website format already discussed with the professor. This UX revision does not change the reproduction scope: a full independent COR8 optimization is still not implemented.

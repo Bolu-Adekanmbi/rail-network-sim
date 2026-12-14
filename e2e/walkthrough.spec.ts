@@ -14,7 +14,7 @@ async function practice(page:Page,task:string){
   case 'station-select':await page.locator('.station-row').first().click();break;
   case 'station-move':await page.getByLabel('Latitude',{exact:true}).fill('37.23150');break;
   case 'station-add-mode':await page.locator('[data-tour="add-station"]').click();break;
-  case 'station-added':{const b=(await page.locator('.leaflet-host').boundingBox())!;await page.mouse.click(b.x+b.width*.35,b.y+b.height*.28);break;}
+  case 'station-added':{if(page.viewportSize()!.width<850){await page.getByRole('button',{name:'Focus the highlighted control'}).click();await expect(page.getByRole('button',{name:'Place at map center',exact:true})).toBeFocused();await page.keyboard.press('Enter');}else{const b=(await page.locator('.leaflet-host').boundingBox())!;await page.mouse.click(b.x+b.width*.35,b.y+b.height*.28);}break;}
   case 'station-remove':await page.getByRole('button',{name:'Remove this station',exact:true}).click();break;
   case 'settings-open':await page.getByRole('button',{name:'Experiment settings',exact:true}).click();break;
   case 'settings-edit':await page.getByRole('slider',{name:/Stop delay/}).focus();await page.keyboard.press('ArrowRight');break;
@@ -47,6 +47,13 @@ for(const mobile of [false,true])test(`complete guided learning and real practic
    await expect(guide.getByRole('button',{name:'Next',exact:true})).toBeDisabled();
    await practice(page,s.task);
    await expect(guide.locator('.guide-task')).toHaveClass(/task-done/);
+   if(s.id==='place-station')await page.waitForTimeout(200);
+   if(['play','pause','time-step'].includes(s.id)){
+    await expect(guide).toHaveClass(/guide-minimized/);await page.waitForTimeout(230);
+    const graph=(await page.locator('[data-tour="graph"]').boundingBox())!;
+    expect(graph.y).toBeGreaterThanOrEqual(0);expect(graph.y+graph.height).toBeLessThan(mobile?650:900);
+    await expect(page.getByRole('button',{name:'Expand walkthrough'})).toBeVisible();
+   }
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
   if(['paper-edit','place-station','read-scores','play'].includes(s.id))await page.screenshot({path:`test-results/guide-${s.id}-${mobile?'mobile':'desktop'}.png`});

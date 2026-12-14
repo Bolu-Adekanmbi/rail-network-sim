@@ -12,6 +12,7 @@ export default function MapPanel(props:Props){
   if(!host.current)return;
   const m=L.map(host.current,{zoomControl:false,minZoom:11,maxZoom:18,attributionControl:true}).setView([37.198,-80.419],12);
   map.current=m;L.control.zoom({position:'bottomleft'}).addTo(m);
+  if(latest.current.stations.length>1)m.fitBounds(L.latLngBounds(latest.current.stations.map(s=>[s.lat,s.lng])),{padding:[60,65],maxZoom:14});
   const tile=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
   tile.on('tileerror',()=>setTilesFailed(true));
   contextLayer.current=L.layerGroup().addTo(m);stationLayer.current=L.layerGroup().addTo(m);trainLayer.current=L.layerGroup().addTo(m);
@@ -38,7 +39,7 @@ export default function MapPanel(props:Props){
   });
  },[props.stations,props.selected,props.highlight]);
  useEffect(()=>{
-  const layer=trainLayer.current;if(!layer)return;layer.clearLayers();const line=ordered(props.stations);if(line.length<2||!props.playing)return;
+  const layer=trainLayer.current;if(!layer)return;layer.clearLayers();const line=ordered(props.stations);if(line.length<2)return;
   for(const {from,to,fraction:f} of trainPositions(line,props.settings,props.clock)){
    const p={lat:line[from].lat+(line[to].lat-line[from].lat)*f,lng:line[from].lng+(line[to].lng-line[from].lng)*f};
    L.marker([p.lat,p.lng],{icon:L.divIcon({className:'train-marker',html:'<span></span>',iconSize:[13,13]}),interactive:false}).addTo(layer);

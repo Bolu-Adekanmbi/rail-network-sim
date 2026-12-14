@@ -93,4 +93,9 @@ export function placementAdvice(p:Point,features:Footprint[]){
  return null;
 }
 export const CORRIDORS=[291063,316069,287043,301673,325455,297849,310797,336126,306750];
+/** Recalculate the reported ridership comparison, Results p.338, from published totals. */
+export function paperComparison(){
+ const cor8=26334,reference=24658;
+ return {cor8,reference,additional:cor8-reference,percent:(cor8-reference)/reference*100};
+}
 export const euro=(n:number,digits=0)=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:digits,minimumFractionDigits:digits}).format(n);

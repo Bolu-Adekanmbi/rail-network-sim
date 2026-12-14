@@ -15,6 +15,7 @@ test('paper method reruns Eq 1 and keeps the benchmark labeled',async({page})=>{
  await page.goto('/');await expect(page.getByText('€77.20',{exact:true})).toBeVisible();
  const slider=page.getByRole('slider',{name:/Intermediate stops/});await slider.focus();await slider.press('ArrowRight');await page.getByRole('button',{name:'Run calculation'}).click();await expect(page.getByText('€79.00',{exact:true})).toBeVisible();
  await expect(page.getByText(/full COR8 optimization has not been independently reproduced/)).toBeVisible();await page.screenshot({path:'test-results/paper.png',fullPage:true});
+ await page.getByRole('button',{name:'Recalculate the comparison'}).click();await expect(page.getByText('+6.8%',{exact:true})).toBeVisible();await expect(page.getByText('1,676 additional riders / day')).toBeVisible();
 });
 test('free station placement updates the model only after running',async({page})=>{
  await page.goto('/');await page.getByRole('button',{name:'Playground',exact:true}).click();
@@ -40,4 +41,14 @@ test('candidate benchmark, sources, and export work',async({page})=>{
 test('mobile remains usable without horizontal overflow',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Playground',exact:true}).click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBeTruthy();await page.screenshot({path:'test-results/mobile.png',fullPage:true});
+ await page.getByRole('button',{name:'The paper',exact:true}).click();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBeTruthy();await page.screenshot({path:'test-results/paper-mobile.png',fullPage:true});
+});
+test('dragging a station changes both views, and paused trains keep their position',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'Playground',exact:true}).click();
+ const marker=page.locator('.station-marker-host').first();const b=(await marker.boundingBox())!;
+ const before=await page.locator('.station-row').first().innerText();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+25,b.y+b.height/2+35,{steps:12});await page.mouse.up();
+ await expect(page.locator('.station-row').first()).not.toHaveText(before);await expect(page.getByText('Changes waiting to run')).toBeVisible();await expect(page.getByRole('button',{name:'Try the best candidate plan'})).toBeDisabled();
+ await page.getByRole('button',{name:'Run comparison',exact:true}).click();await page.getByRole('button',{name:'Geographic',exact:true}).click();await page.getByRole('button',{name:'Network',exact:true}).click();
+ await page.getByRole('button',{name:'Restart simulated day'}).click();await page.getByRole('button',{name:'Play simulated day',exact:true}).click();await expect(page.locator('.day-controls strong')).not.toHaveText('06:00');await page.getByRole('button',{name:'Pause simulated day',exact:true}).click();
+ const paused=await page.locator('.day-controls strong').innerText();await page.waitForTimeout(350);await expect(page.locator('.day-controls strong')).toHaveText(paused);await expect(page.locator('.train-marker').first()).toBeVisible();
 });

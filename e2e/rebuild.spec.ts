@@ -5,7 +5,7 @@ import {TOUR_KEY} from '../src/tour';
 for(const mobile of [false,true])test(`paper reconstruction recalculates and exports ${mobile?'mobile':'desktop'}`,async({page})=>{
  if(mobile)await page.setViewportSize({width:390,height:844});
  await page.addInitScript(key=>localStorage.setItem(key,'complete'),TOUR_KEY);
- const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await page.getByRole('button',{name:'Explore on my own',exact:true}).click();
  await page.getByRole('button',{name:'Rebuild the published checks',exact:true}).click();
  await expect(page.locator('.check-match')).toHaveCount(3);
  await expect(page.locator('.check-match').nth(0)).toHaveText('€46.88');await expect(page.locator('.check-match').nth(2)).toHaveText('18 min');

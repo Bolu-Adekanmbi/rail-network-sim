@@ -76,9 +76,9 @@ export default function Walkthrough({step,completed,onStep,onClose,onFinish,obse
    {moreReading&&!minimized&&<div className="guide-scroll-hint">Scroll inside this explanation to read the rest.</div>}
    {minimized&&<p className="guide-mini-summary">{completed?s.learned:s.title}</p>}
    {s.task&&<div className={'guide-task '+(completed?'task-done':'')} aria-live="polite">{completed?<Check size={20}/>:<MousePointer2 size={20}/>}<div><b>{completed?'Done. Here is what changed:':'Try it on the page'}</b><p>{completed?s.learned:s.instruction}</p></div></div>}
-   <footer className="guide-footer"><div className="guide-progress"><span>{step+1} of {TOUR.length}</span><progress max={TOUR.length} value={step+1} aria-label="Walkthrough progress"/></div><div className="guide-navigation"><button className="text-button" onClick={()=>onStep(step-1)} disabled={step===0}>Back</button><button className="primary" onClick={next} disabled={!ready}>{step===0?'Start learning':last?'Open my playground':'Next'}</button></div></footer>
+   <footer className={'guide-footer'+(step===0?' guide-welcome-footer':'')}><div className="guide-progress"><span>{step+1} of {TOUR.length}</span><progress max={TOUR.length} value={step+1} aria-label="Walkthrough progress"/></div><div className="guide-navigation">{step===0?<button className="secondary" onClick={onClose}>Explore on my own</button>:<button className="text-button" onClick={()=>onStep(step-1)}>Back</button>}<button className="primary" onClick={next} disabled={!ready}>{step===0?'Start learning':last?'Open my playground':'Next'}</button></div></footer>
    {s.task&&!completed&&<div className="guide-shortcuts"><button className="text-button" onClick={focusTarget}>Focus the highlighted control</button><button className="text-button" onClick={next}>Skip this practice</button></div>}
-   {!action&&<button className="guide-skip" onClick={onClose}>Explore on my own</button>}
+   {!action&&step!==0&&<button className="guide-skip" onClick={onClose}>Explore on my own</button>}
    {s.chapter>=2&&<small className="guide-practice-note">Separate practice plan. Your saved stations return when this guide ends.</small>}
   </div>
  </>;

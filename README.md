@@ -27,7 +27,7 @@ Browser tests start the dev server automatically. On Windows they use installed 
 
 ## What to try
 
-1. On first open, follow the four-part guide with 37 small steps. It builds the rail problem first, explains the paper and reconstruction, then asks you to try the actual controls. Use the contents menu to jump between parts, or replay with **Walkthrough** in the header.
+1. On every fresh page load, the four-part guide opens. It has 37 small steps, with an Explore on my own button on the welcome screen. It builds the rail problem first, explains the paper and reconstruction, then asks you to try the actual controls. Use the contents menu to jump between parts, or replay with **Walkthrough** in the header.
 2. On **The paper**, change the number of intermediate stops, then click **Run calculation**. Click a cost component to see its explanation.
 3. Recalculate the reported ridership comparison. The published inputs give an increase that rounds to 6.8%.
 4. In **Playground**, drag a station or add one by clicking the map. Placement mode also offers **Place at map center** for keyboard use. Click a station to edit its coordinates or remove it.

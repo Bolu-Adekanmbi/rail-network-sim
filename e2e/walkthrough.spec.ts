@@ -68,8 +68,20 @@ for(const mobile of [false,true])test(`complete guided learning and real practic
  expect(await page.evaluate(key=>localStorage.getItem(key),TOUR_KEY)).toBe('complete');expect(errors).toEqual([]);
 });
 
+test('every launch opens the guide with a visible choice to explore',async({page})=>{
+ await page.addInitScript(key=>localStorage.setItem(key,'complete'),TOUR_KEY);
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ for(let launch=0;launch<2;launch++){
+  await expect(page.locator('.learning-guide')).toHaveAttribute('data-guide-step','welcome');
+  const explore=page.getByRole('button',{name:'Explore on my own',exact:true});
+  await expect(explore).toBeInViewport();await expect(page.getByRole('button',{name:'Start learning',exact:true})).toBeInViewport();
+  await explore.click();await expect(page.locator('.learning-guide')).toHaveCount(0);
+  if(launch===0)await page.reload();
+ }
+});
+
 test('chapter jump, skip, replay, and close preserve a saved plan',async({page})=>{
- await page.addInitScript(key=>localStorage.setItem(key,'dismissed'),TOUR_KEY);await page.goto('/');
+ await page.addInitScript(key=>localStorage.setItem(key,'dismissed'),TOUR_KEY);await page.goto('/');await page.getByRole('button',{name:'Explore on my own',exact:true}).click();
  await page.getByRole('button',{name:'Playground',exact:true}).click();await page.locator('.station-row').first().click();await page.getByLabel('Latitude',{exact:true}).fill('37.23555');
  const saved=await page.evaluate(()=>localStorage.getItem('rail-scenario'));
  await page.getByRole('button',{name:'Walkthrough',exact:true}).click();await page.getByRole('button',{name:'Walkthrough contents'}).click();await page.getByRole('button',{name:/Part 4.*Keep exploring/}).click();

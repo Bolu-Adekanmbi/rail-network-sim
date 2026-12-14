@@ -42,7 +42,7 @@ export default function App(){
  const [stations,setStations]=useState<Station[]>(loadScenario),[settings,setSettings]=useState<Settings>(DEFAULTS),[selected,setSelected]=useState<string|null>(null),[adding,setAdding]=useState(false);
  const [data,setData]=useState<MapData|null>(null),[modal,setModal]=useState<'sources'|'score'|'ai'|null>(null),[notice,setNotice]=useState(''),[showParameters,setShowParameters]=useState(false),[showRoutes,setShowRoutes]=useState(false);
  const [clock,setClock]=useState(480),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(15),[highlight,setHighlight]=useState<string[]>([]);
- const [tourStep,setTourStep]=useState<number|null>(()=>{try{return localStorage.getItem(TOUR_KEY)?null:0;}catch{return 0;}});
+ const [tourStep,setTourStep]=useState<number|null>(0);
  const makeSnapshot=(ss:Station[],config:Settings):Snapshot=>({stations:ss,settings:config,result:evaluate(ss,config),baseline:evaluate(INITIAL,config)});
  const [snapshot,setSnapshot]=useState<Snapshot>(()=>makeSnapshot(stations,settings));
  const dirty=JSON.stringify(stations)!==JSON.stringify(snapshot.stations)||JSON.stringify(settings)!==JSON.stringify(snapshot.settings);

@@ -1,4 +1,9 @@
-"""Refresh the small public OSM extract used for map context and access routing."""
+"""Optional wider OSM extract for display context and footprint advice, not routing.
+
+The checked-in region.json instead comes from convert_osm.py and a bounded campus
+XML extract, because these Overpass endpoints were unavailable during setup.
+Running this optional script replaces that file with a different coverage area.
+"""
 import json, urllib.request, urllib.parse, pathlib
 query='''[out:json][timeout:90];(way["highway"~"^(primary|secondary|tertiary|residential|unclassified|service|primary_link|secondary_link|tertiary_link)$"](37.12,-80.46,37.255,-80.375);way["building"](around:500,37.2296,-80.4139);way["building"](around:500,37.2302,-80.4237);way["building"](around:500,37.2075,-80.4078);way["building"](around:500,37.1411,-80.4095););out geom;'''
 body=urllib.parse.urlencode({'data':query}).encode()

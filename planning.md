@@ -1,6 +1,6 @@
 # Rail network sim planning
 
-This is the idea we have talked through so far, plus some proposed implementation choices to discuss before building. The website is our final presentation for MATH 3134. We do not need a separate video or slide deck, based on the format choice confirmed with Ms. Karcher.
+This keeps our original idea, the choices we talked through, and the current build status. The website is our final presentation for MATH 3134. We do not need a separate video or slide deck, based on the format choice confirmed with Ms. Karcher.
 
 ## What we want the project to do
 
@@ -111,26 +111,27 @@ No accounts, database, or paid external services are assumed for the first build
 
 ## Build order after we agree
 
-- [ ] Agree on the visitor experience, visual style, and first-version features.
-- [ ] Audit the paper inputs and choose the supported reproduction scope.
-- [ ] Write a small calculation and verify it before building animations.
-- [ ] Define a small local scenario, baseline, demand, costs, and station-placement rules.
-- [ ] Create the paper walkthrough and a transparent result comparison.
-- [ ] Build the synchronized map and graph with basic station controls.
-- [ ] Add scoring and the best-plan comparison with accurate labels.
-- [ ] Add the simulated day and train movement if included in the agreed first version.
-- [ ] Add explanatory notes, sources, assumptions, limitations, and improvement ideas.
-- [ ] Test with a classmate-level explanation, check small calculations independently, and test the production build.
+- [x] Agree on the visitor experience, visual style, and first-version features.
+- [x] Audit the paper inputs and choose the supported reproduction scope.
+- [x] Write a small calculation and verify it before building animations.
+- [x] Define a small local scenario, baseline, demand, costs, and station-placement rules.
+- [x] Create the paper walkthrough and a transparent result comparison.
+- [x] Build the synchronized map and graph with basic station controls.
+- [x] Add scoring and the best-plan comparison with accurate labels.
+- [x] Add the simulated day and train movement if included in the agreed first version.
+- [x] Add explanatory notes, sources, assumptions, limitations, and improvement ideas.
+- [x] Check the calculations, browser interactions, desktop/mobile layout, and production build.
+- [ ] Have someone outside the project try the walkthrough and tell us what was confusing.
 - [ ] Choose hosting, publish when requested, and verify the final submission link.
 
-## Decisions for Bolu and the team
+## Questions from the original plan, now decided
 
-- Guided explanation followed by a lab, or a dashboard from the start?
-- Real geographic map or a cleaner drawn map?
-- Station choices restricted to candidate locations, movement along a corridor, or free placement?
-- Full animated day in the first version, or station comparisons first?
-- Which local places should appear in the opening network?
-- What visual style would feel like our project?
+- Guided explanation first, with a seven-step modal walkthrough and highlighted map, graph, and results.
+- Real OSM streets on the left and the theoretical rail graph on the right. The background streets are context, not a street-routing engine.
+- Free placement, including unreasonable positions. Mapped building overlaps get an advisory warning and an optional suggested site.
+- Both comparisons and the animated day are in the first version. Run the comparison before playing a changed plan.
+- Campus, the regional airport, and Christiansburg are the starting stations. The demand hotspots also include North Blacksburg, downtown, South Main, and Uptown shopping.
+- Mostly white, teal accents, small notes, simple controls, and a map/graph workspace inspired by the clean feel of the reference screenshot.
 
 ## Hosting references
 
@@ -138,4 +139,26 @@ No accounts, database, or paid external services are assumed for the first build
 - Vite static deployment options: https://vite.dev/guide/static-deploy.html
 - Leaflet stable documentation: https://leafletjs.com/reference-1.9.4.html
 
-Planning only so far. No app scaffolding, implementation, or deployment has been started.
+## Current build status
+
+The first working app is implemented and committed in milestones under Bolu's configured Git identity. The walkthrough, paper panel, station controls, candidate comparison, train animation, sources, and export are working. See README.md to run it and MODEL.md for the calculation details.
+
+The paper panel recalculates the published 6.8% ridership comparison and demonstrates Equation (1) with clearly invented route inputs. It does not recreate the full COR8 optimization or generate the EUR 336,126/day result. Our local simulator is a separate teaching extension with synthetic demand.
+
+## Still to do for the project
+
+- [ ] Decide whether our limited paper calculation is enough for the reproduction requirement, or strengthen it with an independently solved station-location experiment.
+- [ ] Recover the original paper inputs if we want to claim the full COR8 result.
+- [ ] Try the walkthrough with someone who has not worked on the project.
+- [ ] Choose GitHub Pages or Vercel, publish, and check the final public link.
+- [ ] Submit the website link and any files the assignment asks us to include for the website option.
+
+## Ideas after this version
+
+- Travel-time savings as an alternative objective.
+- A budget for building stations, so adding a station has an infrastructure cost too.
+- A second region or custom/random network.
+- Passenger movement and demand that vary through the day. Right now the trains animate, but the demand and daily score stay fixed.
+- Recover enough original inputs to independently compare the actual COR8 optimization.
+
+Hosting instructions and a manual Pages workflow are included. No public deployment has been run.

@@ -1,14 +1,10 @@
 import {useState} from 'react';
 import {GitBranch,Layers,Map as MapIcon} from 'lucide-react';
-import {ordered,km,type Station,type Settings} from './model';
+import {ordered,km,trainPositions,type Station,type Settings} from './model';
 type Props={stations:Station[];settings:Settings;selected:string|null;onSelect:(id:string)=>void;highlight:string[];clock:number;playing:boolean;focus?:boolean};
 export default function GraphPanel(p:Props){
  const [geographic,setGeographic]=useState(false);const line=ordered(p.stations);
  const pts=line.map((s,i)=>({...s,x:geographic?70+(s.lng+80.46)/.085*440:280+Math.sin(i*1.85)*95,y:geographic?45+(37.255-s.lat)/.135*370:65+i*345/Math.max(1,line.length-1)}));
- const trainPoint=(offset:number)=>{
-  const progress=((p.clock-360)/30+offset)%1,scaled=progress*Math.max(1,pts.length-1),i=Math.min(pts.length-2,Math.floor(scaled)),f=scaled-i;
-  if(pts.length<2)return null;return {x:pts[i].x+(pts[i+1].x-pts[i].x)*f,y:pts[i].y+(pts[i+1].y-pts[i].y)*f};
- };
  return <section className={`visual-panel graph-panel ${p.focus?'focused-panel':''}`} aria-label="Network graph">
   <div className="panel-heading"><span><GitBranch size={15}/> The network</span><span className="panel-meta">{line.length} VERTICES · {Math.max(0,line.length-1)} EDGES</span></div>
   <div className="graph-toolbar"><div className="segmented"><button className={!geographic?'active':''} onClick={()=>setGeographic(false)} title="Simplify the map into a graph"><GitBranch size={13}/> Network</button><button className={geographic?'active':''} onClick={()=>setGeographic(true)} title="Keep nodes in geographic positions"><MapIcon size={13}/> Geographic</button></div><span><Layers size={13}/> Time-weighted edges</span></div>
@@ -22,7 +18,7 @@ export default function GraphPanel(p:Props){
    {pts.map((s,i)=><g key={s.id} className={`graph-node ${p.selected===s.id?'is-selected':''}`} style={{transform:`translate(${s.x}px,${s.y}px)`,transition:'transform 800ms'}} onClick={()=>p.onSelect(s.id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' ')p.onSelect(s.id);}} tabIndex={0} role="button" aria-label={`Inspect ${s.name}`}>
     <circle className="node-halo" r="24"/><circle className="node-ring" r="15"/><circle r="5" className="node-center"/><text x={i%2===0?-30:30} y="-4" textAnchor={i%2===0?'end':'start'} className="node-label">{s.name.length>22?s.name.slice(0,21)+'…':s.name}</text><text x={i%2===0?-30:30} y="14" textAnchor={i%2===0?'end':'start'} className="node-sub">Station {i+1}</text><title>Click to inspect this station. Move it on the map.</title>
    </g>)}
-   {p.playing&&[0,.5].map((o,i)=>{const pos=trainPoint(o);return pos?<g key={i} transform={`translate(${pos.x},${pos.y})`}><circle r="11" fill="#e5a647" opacity=".22"/><rect x="-6" y="-9" width="12" height="18" rx="4" fill="#c78a2a" stroke="white" strokeWidth="2"/></g>:null;})}
+   {p.playing&&trainPositions(line,p.settings,p.clock).map(({from,to,fraction:f},i)=>{const pos={x:pts[from].x+(pts[to].x-pts[from].x)*f,y:pts[from].y+(pts[to].y-pts[from].y)*f};return <g key={i} transform={`translate(${pos.x},${pos.y})`}><circle r="11" fill="#e5a647" opacity=".22"/><rect x="-6" y="-9" width="12" height="18" rx="4" fill="#c78a2a" stroke="white" strokeWidth="2"/></g>;})}
    {!pts.length&&<text x="285" y="240" textAnchor="middle" fill="#6f828c">Add a station on the map to begin.</text>}
   </svg>
   <div className="graph-footer"><span><i className="line-key"/> Theoretical rail links</span><span>Edge labels show moving time; stop delays are added separately.</span></div>

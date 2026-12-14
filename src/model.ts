@@ -63,6 +63,21 @@ export function candidateBest(count:number,settings:Settings){
  for(const stations of options){const result=evaluate(stations,settings);if(!best||result.saving>best.result.saving)best={stations,result};}
  return {best,count:options.length};
 }
+/** Illustrative two-direction service. Geometry and stop time follow the selected plan. */
+export function trainPositions(stations:Station[],settings:Settings,clock:number){
+ const line=ordered(stations),positions:{from:number;to:number;fraction:number}[]=[];
+ if(line.length<2)return positions;
+ for(const reverse of [false,true]){
+  const ids=line.map((_,i)=>i);if(reverse)ids.reverse();
+  const segments=ids.slice(1).map((to,i)=>({from:ids[i],to,moving:km(line[ids[i]],line[to])*1.05/settings.speed*60,delay:i>0?settings.stop:0}));
+  const total=segments.reduce((n,s)=>n+s.moving+s.delay,0),offset=reverse?15:0,elapsed=clock-360-offset;
+  const lastDeparture=Math.floor(elapsed/30);
+  for(let n=lastDeparture;n>=Math.max(0,lastDeparture-Math.ceil(total/30));n--){
+   let age=elapsed-n*30;if(age<0||age>total)continue;
+   for(const s of segments){if(age<=s.delay+s.moving){positions.push({from:s.from,to:s.to,fraction:Math.max(0,Math.min(1,(age-s.delay)/Math.max(.00001,s.moving)))});break;}age-=s.delay+s.moving;}
+  }
+ }return positions;
+}
 export type Footprint={geometry:{type:string;coordinates:number[][][]};properties:{kind?:string;name?:string}};
 export function inside(p:Point,ring:number[][]){
  let hit=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){

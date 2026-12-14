@@ -1,9 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import L from 'leaflet';
 import {LocateFixed,Plus,MapPin} from 'lucide-react';
-import {PLACES,ordered,type Station,type Footprint,type Point} from './model';
+import {PLACES,ordered,trainPositions,type Settings,type Station,type Footprint,type Point} from './model';
 export type MapData={type:'FeatureCollection';features:Footprint[]};
-type Props={stations:Station[];selected:string|null;onSelect:(id:string)=>void;onMove:(id:string,p:Point)=>void;onAdd:(p:Point)=>void;adding:boolean;onAdding:()=>void;data:MapData|null;highlight?:string[];clock:number;playing:boolean;focus?:boolean};
+type Props={stations:Station[];settings:Settings;selected:string|null;onSelect:(id:string)=>void;onMove:(id:string,p:Point)=>void;onAdd:(p:Point)=>void;adding:boolean;onAdding:()=>void;data:MapData|null;highlight?:string[];clock:number;playing:boolean;focus?:boolean};
 const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 export default function MapPanel(props:Props){
  const host=useRef<HTMLDivElement>(null),map=useRef<L.Map|null>(null),stationLayer=useRef<L.LayerGroup|null>(null),contextLayer=useRef<L.LayerGroup|null>(null),trainLayer=useRef<L.LayerGroup|null>(null);
@@ -39,12 +39,11 @@ export default function MapPanel(props:Props){
  },[props.stations,props.selected,props.highlight]);
  useEffect(()=>{
   const layer=trainLayer.current;if(!layer)return;layer.clearLayers();const line=ordered(props.stations);if(line.length<2||!props.playing)return;
-  for(const reverse of [false,true]){
-   const seq=reverse?[...line].reverse():line,t=((props.clock-360)/30+(reverse?.5:0))%1,scaled=t*(seq.length-1),idx=Math.min(seq.length-2,Math.floor(scaled)),f=scaled-idx;
-   const p={lat:seq[idx].lat+(seq[idx+1].lat-seq[idx].lat)*f,lng:seq[idx].lng+(seq[idx+1].lng-seq[idx].lng)*f};
+  for(const {from,to,fraction:f} of trainPositions(line,props.settings,props.clock)){
+   const p={lat:line[from].lat+(line[to].lat-line[from].lat)*f,lng:line[from].lng+(line[to].lng-line[from].lng)*f};
    L.marker([p.lat,p.lng],{icon:L.divIcon({className:'train-marker',html:'<span></span>',iconSize:[13,13]}),interactive:false}).addTo(layer);
   }
- },[props.clock,props.playing,props.stations]);
+ },[props.clock,props.playing,props.stations,props.settings]);
  return <section className={`visual-panel map-panel ${props.focus?'focused-panel':''}`} aria-label="Geographic map">
   <div className="panel-heading"><span><MapPin size={15}/> The region</span><span className="panel-meta">BLACKSBURG · CHRISTIANSBURG</span></div>
   <div ref={host} className={`leaflet-host ${props.adding?'add-cursor':''}`}/>

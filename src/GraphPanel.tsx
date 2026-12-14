@@ -1,14 +1,14 @@
 import {useState} from 'react';
 import {GitBranch,Layers,Map as MapIcon} from 'lucide-react';
 import {ordered,km,trainPositions,type Station,type Settings} from './model';
-type Props={stations:Station[];settings:Settings;selected:string|null;onSelect:(id:string)=>void;highlight:string[];clock:number;playing:boolean;focus?:boolean};
+type Props={stations:Station[];settings:Settings;selected:string|null;onSelect:(id:string)=>void;onLayout?:()=>void;highlight:string[];clock:number;playing:boolean;focus?:boolean};
 export default function GraphPanel(p:Props){
  const [geographic,setGeographic]=useState(false);const line=ordered(p.stations);
  const west=Math.min(...line.map(s=>s.lng)),east=Math.max(...line.map(s=>s.lng)),north=Math.max(...line.map(s=>s.lat)),south=Math.min(...line.map(s=>s.lat));
  const pts=line.map((s,i)=>({...s,x:geographic?170+(s.lng-west)/Math.max(.005,east-west)*230:280+Math.sin(i*1.85)*95,y:geographic?100+(north-s.lat)/Math.max(.005,north-south)*300:100+i*300/Math.max(1,line.length-1)}));
- return <section className={`visual-panel graph-panel ${p.focus?'focused-panel':''}`} aria-label="Network graph">
+ return <section className={`visual-panel graph-panel ${p.focus?'focused-panel':''}`} data-tour="graph" aria-label="Network graph">
   <div className="panel-heading"><span><GitBranch size={15}/> The network</span><span className="panel-meta">{line.length} VERTICES · {Math.max(0,line.length-1)} EDGES</span></div>
-  <div className="graph-toolbar"><div className="segmented"><button className={!geographic?'active':''} onClick={()=>setGeographic(false)} title="Simplify the map into a graph"><GitBranch size={13}/> Network</button><button className={geographic?'active':''} onClick={()=>setGeographic(true)} title="Keep nodes in geographic positions"><MapIcon size={13}/> Geographic</button></div><span><Layers size={13}/> Time-weighted edges</span></div>
+  <div className="graph-toolbar"><div className="segmented"><button className={!geographic?'active':''} onClick={()=>{setGeographic(false);p.onLayout?.();}} title="Simplify the map into a graph"><GitBranch size={13}/> Network</button><button className={geographic?'active':''} onClick={()=>{setGeographic(true);p.onLayout?.();}} title="Keep nodes in geographic positions"><MapIcon size={13}/> Geographic</button></div><span><Layers size={13}/> Time-weighted edges</span></div>
   <svg viewBox="0 0 570 490" className="network-svg" role="img" aria-label="Proposed stations as vertices joined by rail edges">
    <defs><pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#dce4e7"/></pattern></defs>
    <rect width="570" height="490" fill="url(#dotgrid)"/>

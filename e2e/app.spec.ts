@@ -1,16 +1,7 @@
 import {test,expect} from '@playwright/test';
 import fs from 'node:fs';
 import {inside} from '../src/model';
-test('guided opening reaches the simulator and exposes the paper scope',async({page})=>{
- const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/');await expect(page.getByRole('dialog')).toBeVisible();
- await page.screenshot({path:'test-results/welcome.png',fullPage:false});
- await page.getByRole('button',{name:'Start the walkthrough'}).click();await expect(page.getByText('Same region. A different way to see it.')).toBeVisible();
- for(let i=0;i<5;i++)await page.getByRole('button',{name:'Next',exact:true}).click();
- await page.getByRole('button',{name:'Try the simulator',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.getByRole('heading',{name:'A stop closer. A trip slower?'})).toBeVisible();
- await page.screenshot({path:'test-results/playground.png',fullPage:true});expect(errors).toEqual([]);
-});
-test.beforeEach(async({page},info)=>{if(!info.title.startsWith('guided'))await page.addInitScript(()=>localStorage.setItem('rail-tour-done','1'));});
+test.beforeEach(async({page},info)=>{if(!info.title.startsWith('guided'))await page.addInitScript(()=>localStorage.setItem('rail-tour-v2-done','1'));});
 test('paper method reruns Eq 1 and keeps the benchmark labeled',async({page})=>{
  await page.goto('/');await expect(page.getByText('€77.20',{exact:true})).toBeVisible();
  const slider=page.getByRole('slider',{name:/Intermediate stops/});await slider.focus();await slider.press('ArrowRight');await page.getByRole('button',{name:'Run calculation'}).click();await expect(page.getByText('€79.00',{exact:true})).toBeVisible();

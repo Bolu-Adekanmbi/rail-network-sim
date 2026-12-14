@@ -45,7 +45,7 @@ export default function MapPanel(props:Props){
    L.marker([p.lat,p.lng],{icon:L.divIcon({className:'train-marker',html:'<span></span>',iconSize:[13,13]}),interactive:false}).addTo(layer);
   }
  },[props.clock,props.playing,props.stations,props.settings]);
- return <section className={`visual-panel map-panel ${props.focus?'focused-panel':''}`} aria-label="Geographic map">
+ return <section className={`visual-panel map-panel ${props.focus?'focused-panel':''}`} data-tour="map" aria-label="Geographic map">
   <div className="panel-heading"><span><MapPin size={15}/> The region</span><span className="panel-meta">BLACKSBURG · CHRISTIANSBURG</span></div>
   <div ref={host} className={`leaflet-host ${props.adding?'add-cursor':''}`}/>
   <div className="map-badge"><i/> Real streets · theoretical rail</div>

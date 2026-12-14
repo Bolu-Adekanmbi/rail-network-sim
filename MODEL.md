@@ -2,6 +2,8 @@
 
 This is the short record of what our app calculates. The source of each number matters because the local example is much smaller than the original research problem.
 
+The stronger station-choice reconstruction is documented in [REPRODUCTION.md](REPRODUCTION.md). It independently computes all 32 subsets in an invented seven-place case using the paper's journey-cost, access-weight, demand, and savings equations. Published fare-range and stop-time checks are also recomputed. The calculations below retain the simpler one-journey example and the separate Blacksburg-Christiansburg playground.
+
 ## Paper source
 
 Repolho, H. M., Antunes, A. P., and Church, R. L. (2013). *Optimal Location of Railway Stations: The Lisbon-Porto High-Speed Rail Line*. Transportation Science 47(3), 330-343. [DOI](https://doi.org/10.1287/trsc.1120.0425). [Searchable paper text](https://www.academia.edu/111943744/Optimal_Location_of_Railway_Stations_The_Lisbon_Porto_High_Speed_Rail_Line).
@@ -96,6 +98,6 @@ The animation does not schedule passengers, impose train capacity, charge waitin
 
 Building warnings use point-in-polygon checks on cached OSM building footprints. These checks cover only the campus extract, not the whole region. Being close to a suggested site does not prove that a station could actually be built there.
 
-## What remains for a stronger paper reproduction
+## What remains for the full original case
 
-Recover the original demand and route-cost inputs, implement the authors' preprocessing and station constraints, then compare independently generated station choices and totals with Table 4. If those inputs cannot be obtained, agree on a clearly bounded alternative experiment using documented inputs. The current percentage check and route-cost demo must keep their narrower labels.
+The bounded station-choice reconstruction now implements the paper's core equations and relevant rules on a documented small input. To reproduce the full COR8 optimization, recover the original demand, population, access-distance, and route-cost inputs; implement the full original model; and compare independently generated station choices and totals with Table 4. The small-case results and published arithmetic checks must keep their narrower labels.

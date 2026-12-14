@@ -126,7 +126,7 @@ No accounts, database, or paid external services are assumed for the first build
 
 ## Questions from the original plan, now decided
 
-- Guided explanation first, with four parts and 34 smaller steps. Build up the problem slowly, explain the paper, then practice with the actual controls and read what changed.
+- Guided explanation first, with four parts and 37 smaller steps. Build up the problem slowly, explain the paper, then practice with the actual controls and read what changed.
 - Real OSM streets on the left and the theoretical rail graph on the right. The background streets are context, not a street-routing engine.
 - Free placement, including unreasonable positions. Mapped building overlaps get an advisory warning and an optional suggested site.
 - Both comparisons and the animated day are in the first version. Run the comparison before playing a changed plan.
@@ -147,7 +147,7 @@ The paper panel recalculates the published 6.8% ridership comparison and demonst
 
 ## Still to do for the project
 
-- [ ] Decide whether our limited paper calculation is enough for the reproduction requirement, or strengthen it with an independently solved station-location experiment.
+- [x] Strengthen the paper section with an independently solved small station-choice experiment and documented published checks.
 - [ ] Recover the original paper inputs if we want to claim the full COR8 result.
 - [ ] Try the walkthrough with someone who has not worked on the project.
 - [ ] Choose GitHub Pages or Vercel, publish, and check the final public link.
@@ -177,3 +177,16 @@ We use a separate practice plan so the guide does not replace a saved layout. Th
 The paper page now starts with the research question and explains what a corridor, travel cost, and the station-choice problem mean before asking someone to interpret a formula. Sources has its own tab too.
 
 For the rubric screenshot, the introduction, explanation of the problem/method, and sources are all explicit on the website. We are using the website format already discussed with the professor. This UX revision does not change the reproduction scope: a full independent COR8 optimization is still not implemented.
+
+## Strengthening the paper reconstruction
+
+We added a stronger partial reconstruction after the initial arithmetic-only example:
+
+- Recompute the case study's stated EUR 46.88 to EUR 48.32 ticket range and the 18-minute difference between a nonstop and a two-stop journey.
+- Implement the paper's cost, access weighting, cost-sensitive demand, and total-savings equations on a complete invented seven-place dataset.
+- Keep both endpoints and try all 32 subsets of the five optional station locations, including different station counts.
+- Compare endpoints only, the computed best plan, and stopping everywhere. Show how a single journey contributes and allow every plan to be inspected.
+- Let someone change stop delay or fare and rerun. With default inputs the best plan has three intermediate stops; with zero stop delay it keeps all five optional stops.
+- Provide full inputs and computed journeys in a download and an `npm run reproduce` command, with the scope and evidence in REPRODUCTION.md.
+
+The current guide has 37 steps, including the new published checks, model run, and result interpretation. We have not independently regenerated the original EUR 336,126 COR8 optimum. Our claim is a bounded method reconstruction with openly invented small-case inputs, plus numerical checks stated in the published case study. Future work still includes recovering the full original inputs and solving COR8 independently.

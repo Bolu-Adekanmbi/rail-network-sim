@@ -1,4 +1,5 @@
 import {BookOpen,FlaskConical} from 'lucide-react';
+import PassengerJourney from './PassengerJourney';
 
 export default function PaperContext(){
  return <>
@@ -12,7 +13,8 @@ export default function PaperContext(){
     <div><h3>The comparison</h3><p>For a trip between two places, compare the existing travel option with reaching a station, taking the train, and getting to the final destination.</p></div>
     <div><h3>The goal</h3><p>Find a plan with the greatest total travel cost savings. Here “cost” includes the value of travelers’ time as well as money spent traveling.</p></div>
    </div>
-   <div className="plain-example"><b>A small example</b><p>Putting a station near your home might save you ten minutes getting to a train. But if very few people use it and many people lose time stopping there, the overall saving could fall. The question is how much access we gain compared with the extra delay.</p></div>
+   <div className="plain-example"><b>Example</b><p>Putting a station near your home might save you ten minutes getting to a train. But if very few people use it and many people lose time stopping there, the overall saving could fall. The question is how much access we gain compared with the extra delay.</p></div>
+   <PassengerJourney/>
   </section>
   <section className="paper-story" data-tour="paper-method" aria-labelledby="method-heading">
    <span className="eyebrow">HOW THEY APPROACH IT · WHERE COMBINATORICS FITS</span>

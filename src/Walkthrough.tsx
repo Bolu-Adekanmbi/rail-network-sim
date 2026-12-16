@@ -1,13 +1,17 @@
 import {useEffect,useRef,useState} from 'react';
 import {X,Play,RotateCcw,MapPin,GitBranch,Check,BookOpen,Search,List,MousePointer2,Minimize2,Maximize2} from 'lucide-react';
 import {TOUR,CHAPTERS} from './tour';
+import PassengerJourney from './PassengerJourney';
+import TimeCostNote from './TimeCostNote';
 function TourDiagram({kind}:{kind:string}){
  const [abstract,setAbstract]=useState(false);
  useEffect(()=>{setAbstract(false);if(kind==='morph'){const t=setTimeout(()=>setAbstract(true),1000);return()=>clearTimeout(t);}},[kind]);
  if(kind==='paper')return <div className="tour-benchmark"><span>Reported by Repolho et al. · Table 4</span><strong>€336,126<span> / day</span></strong><div className="corridor-mini"><i/> Lisbon <b/> Leiria <b/> Coimbra <b/> Oliveira de Azeméis <b/> Porto <i/></div><p>Published result · not an independently recreated COR8 solution</p></div>;
  if(kind==='journey')return <div className="journey-diagram"><div><span>01</span><MapPin/><b>Reach a station</b><small>Access + transfer</small></div><i/><div><span>02</span><GitBranch/><b>Ride the line</b><small>Moving + stop delay</small></div><i/><div><span>03</span><MapPin/><b>Reach your destination</b><small>Transfer + exit</small></div></div>;
  if(kind==='roadmap')return <div className="guide-roadmap"><div><BookOpen/><b>Understand the question</b><span>Access, delay, and station choices</span></div><div><Search/><b>Read the research</b><span>What the paper and our demo show</span></div><div><MapPin/><b>Try the real controls</b><span>Edit, run, compare, and watch</span></div></div>;
- if(kind==='example')return <div className="guide-example"><div><span>5 people save 8 minutes</span><strong>40 min saved</strong></div><div><span>50 people lose 1 minute</span><strong>50 min added</strong></div><p>Made-up illustration: overall, 10 more minutes are spent traveling.</p></div>;
+ if(kind==='example')return <div className="guide-example"><div><span>5 people save 8 minutes</span><strong>40 min saved</strong></div><div><span>50 people lose 1 minute</span><strong>50 min added</strong></div><p>Illustrative numbers: overall, 10 more minutes are spent traveling.</p></div>;
+ if(kind==='passenger-map')return <PassengerJourney/>;
+ if(kind==='time-cost')return <TimeCostNote/>;
  const morph=kind==='morph';
  return <div className={`tour-visual ${morph?'morph-visual':''}`}>
   <svg viewBox="0 0 650 200" aria-label={morph?'Map turning into a graph':'Fewer and more stops compared'}>

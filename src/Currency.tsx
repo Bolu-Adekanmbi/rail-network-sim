@@ -14,6 +14,10 @@ export function CurrencyProvider({children}:{children:ReactNode}){
  return <Context.Provider value={{currency,setCurrency,money}}>{children}</Context.Provider>;
 }
 export const useMoney=()=>useContext(Context);
+export function CurrencyToggle(){
+ const {currency,setCurrency}=useMoney();
+ return <div className="inline-currency" role="group" aria-label="Currency for this result"><button aria-label="Show scores in euros" aria-pressed={currency==='EUR'} onClick={()=>setCurrency('EUR')}>EUR</button><button aria-label="Show scores in US dollars" aria-pressed={currency==='USD'} onClick={()=>setCurrency('USD')}>USD</button></div>;
+}
 export function CurrencySwitch(){
  const {currency,setCurrency}=useMoney();
  return <aside className="currency-bar" aria-label="Currency display" data-tour="currency">

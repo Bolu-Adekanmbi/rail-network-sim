@@ -27,7 +27,7 @@ Browser tests start the dev server automatically. On Windows they use installed 
 
 ## What to try
 
-1. On every fresh page load, the four-part guide opens. It has 37 small steps, with an Explore on my own button on the welcome screen. It builds the rail problem first, explains the paper and reconstruction, then asks you to try the actual controls. Use the contents menu to jump between parts, or replay with **Walkthrough** in the header.
+1. On every fresh page load, the four-part guide opens. It has 41 small steps, with an Explore on my own button on the welcome screen. It builds the rail problem first, explains the paper and reconstruction, then asks you to try the actual controls. Use the contents menu to jump between parts, or replay with **Walkthrough** in the header.
 2. On **The paper**, change the number of intermediate stops, then click **Run calculation**. Click a cost component to see its explanation.
 3. Recalculate the reported ridership comparison. The published inputs give an increase that rounds to 6.8%.
 4. In **Playground**, drag a station or add one by clicking the map. Placement mode also offers **Place at map center** for keyboard use. Click a station to edit its coordinates or remove it.
@@ -63,6 +63,10 @@ The full COR8 optimization has **not** been independently reproduced. Recovering
 | `src/App.tsx` | Paper experiment, local controls, scores, sources, saved scenario |
 | `src/Walkthrough.tsx` | Guided opening, animations, focus steps |
 | `src/tour.ts` | Four-part learning sequence, explanation text, and practice tasks |
+| `src/PassengerJourney.tsx` | Map-style traveler example and added-stop comparison |
+| `src/TimeCostNote.tsx` | Fare versus valued time explanation |
+| `src/Currency.tsx` | Euro/dollar score display with a dated ECB reference |
+| `src/CodeView.tsx` | Actual source excerpts, live function trace, and local run instructions |
 | `src/PaperContext.tsx` | Research question, plain-language method, and paper/playground distinction |
 | `src/PaperRebuild.tsx` | Published checks, inputs, all-plan experiment, journey trace, and result download |
 | `src/paperModel.ts` | Paper equations and exact small station-subset search |
@@ -70,6 +74,7 @@ The full COR8 optimization has **not** been independently reproduced. Recovering
 | `src/GraphPanel.tsx` | SVG graph, layout transitions, synchronized train movement |
 | `src/model.ts` | Route costs, synthetic demand, candidate enumeration, geometry |
 | `src/model.test.ts` | Twelve reconstruction, mathematical, and geometry checks |
+| `e2e/corrections.spec.ts` | Desktop/mobile code trace, source download, currency conversion, and euro export checks |
 | `e2e/app.spec.ts` | Six simulator and paper interaction checks |
 | `e2e/walkthrough.spec.ts` | Complete desktop/mobile guide runs, real actions, and saved-plan restoration |
 | `e2e/rebuild.spec.ts` | Reconstruction recalculation, every-plan table, changed optimum, and JSON download |

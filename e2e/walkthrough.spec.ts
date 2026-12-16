@@ -28,6 +28,7 @@ async function practice(page:Page,task:string){
   case 'time-step':{const before=+(await page.getByRole('slider',{name:'Simulation time',exact:true}).inputValue());await page.getByRole('button',{name:'Step forward 5 simulated minutes',exact:true}).click();await expect(page.getByRole('slider',{name:'Simulation time',exact:true})).toHaveValue(String(before+5));break;}
   case 'export':{const pending=page.waitForEvent('download');await page.getByRole('button',{name:'Export scenario',exact:true}).click();expect((await pending).suggestedFilename()).toBe('rail-scenario.json');break;}
   case 'reset':await page.getByRole('button',{name:'Reset',exact:true}).click();break;
+  case 'open-code':await page.getByRole('button',{name:'Code',exact:true}).click();break;
   case 'open-sources':await page.getByRole('button',{name:'Sources',exact:true}).click();break;
   default:throw Error('Untested practice action: '+task);
  }

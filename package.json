@@ -9,7 +9,9 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "tsx --test src/model.test.ts",
     "test:e2e": "playwright test",
-    "reproduce": "tsx scripts/reproduce-paper.ts"
+    "reproduce": "tsx scripts/reproduce-paper.ts",
+    "prebuild": "tsx scripts/build-code-samples.ts",
+    "predev": "tsx scripts/build-code-samples.ts"
   },
   "dependencies": {
     "leaflet": "1.9.4",

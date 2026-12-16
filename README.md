@@ -66,7 +66,8 @@ The full COR8 optimization has **not** been independently reproduced. Recovering
 | `src/PassengerJourney.tsx` | Map-style traveler example and added-stop comparison |
 | `src/TimeCostNote.tsx` | Fare versus valued time explanation |
 | `src/Currency.tsx` | Euro/dollar score display with a dated ECB reference |
-| `src/CodeView.tsx` | Actual source excerpts, live function trace, and local run instructions |
+| `src/CodeView.tsx` | Formatted source with syntax colors, line numbers, copy, live trace, and run instructions |
+| `scripts/build-code-samples.ts` | Regenerates display excerpts from actual TypeScript declarations before build/dev |
 | `src/PaperContext.tsx` | Research question, plain-language method, and paper/playground distinction |
 | `src/PaperRebuild.tsx` | Published checks, inputs, all-plan experiment, journey trace, and result download |
 | `src/paperModel.ts` | Paper equations and exact small station-subset search |
